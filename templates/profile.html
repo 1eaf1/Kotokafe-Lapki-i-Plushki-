@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<p>Добро пожаловать, {{current_user.get_name()}}</p>
+<a class="button mocassin" href="{{url_for('logout')}}">Выйти из профиля</a>
+{% endblock %}

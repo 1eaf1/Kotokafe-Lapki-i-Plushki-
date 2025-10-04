@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-wrapper">
+    {% for category, message in get_flashed_messages(True) %}
+    <div class="flash-message {{category}}">{{message}}</div>
+    {% endfor %}
+    <form class="login-form" action="/login" method="POST">
+        <h2 class="login-form__label">Авторизация</h2>
+        <div class="login-form__row-wrapper">
+            <label for="email">e-mail:</label>
+            <input type="text" name="email" required>
+            <label for="password">Пароль:</label>
+            <input type="password" name="password" required>
+        </div>
+        <button class="button mocassin">Войти</button>
+        <p class="login-form__notice">Нет аккаунта? Зарегистрируйтесь! - <a href="{{url_for('registration')}}">Регистрация</a></p>
+    </form>
+</div>
+{% endblock %}
