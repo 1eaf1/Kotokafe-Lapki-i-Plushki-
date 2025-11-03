@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <div class="content-center">
+    <section class="visits-section">
+        <div class="content-center__block">
+        <p class="welcome-text">Добро пожаловать, <span style="color:#9f5848;">{{current_user.username}}</span></p>
+        {% if visits %}
+        <p class="planning-visits">Ваши запланированные посещения:</p>
+        <div class="table_wrapper">
+            <table class="edit-table">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Время</th>
+                    <th>Количество часов</th>
+                    <th>Цена</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for visit in visits %}
+                <tr>
+                    <td>{{visit.day.strftime('%d.%m.%Y')}}</td>
+                    <td>{{visit.start_time.strftime('%H:%M')}}</td>
+                    <td>{{visit.hours}}</td>
+                    <td>{{visit.costs}}</td>
+                    <td class="td-none"><button class="delete-entry" title="Удалить запись" data-visit-id="{{visit.id}}"></button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan=4></td>
+                </tr>
+            </tfoot>
+        </table>
+        </div>
+        {% else %}
+        <p class="planning-visits">Пока запланированных посещений нет.</p>
+        {% endif %}
+        <div class="profile-button-wrapper">
+            <button class="button oneline mocassin button--green" onclick="show('flex')">Запланировать посещение</button>
+            <!-- <button class="button oneline mocassin button--red">Удалить посещение</button> -->
+        </div>
+        <a href="{{url_for('logout')}}" style="width:auto"><button class="button oneline mocassin button--red">Выйти из профиля</button></a>
+    </section>
+    <section class="settings-section">
+        <div class="content-center__block--width-100">
+            <div class="avatar-image"></div>
+        </div>
+        <div class="edit-profile-block">
+            <div class="edit-profile-block__wrapper">
+                <a href="{{url_for('edit_profile')}}"><button class="button mocassin small-text">Редактировать профиль</button></a>
+            {% if current_user.status == 'admin' %}
+                <a href="{{url_for('users')}}"><button class="button mocassin small-text">Пользователи</button></a>
+                <a href="{{url_for('edit_cats')}}"><button class="button mocassin small-text">Список котов</button></a>
+                <!-- <button class="button mocassin small-text">Публикации</button> -->
+            {% endif %}
+            </div>
+        </div>
+    </section>
+    </div>
+</div>
+</div>
+<div class="modal-filter create" onclick="show('none')"></div>
+<div class="modal-block create">
+    <div class="modal-form__wrapper">
+        <form action="/profile" class="modal-form" enctype="multipart/form-data" method="POST">
+            {{ form.hidden_tag() }}
+            <p>Забронировать посещение</p>
+            <div class="modal-form__elements-block">
+                <div style="width: 80%;">
+                    <p style="text-align: left; font-size: 1rem; font-weight: 300; margin: 0;">Учтите, что бронировать посещение нужно в соответствии с графиком работы котокафе. <b>График работы: 09:00-21:00</b></p>
+                </div>
+                <div>
+                    {{ form.day.label() }}
+                    {{ form.day() }}
+                </div>
+                <div style="width: 80%;">
+                    {{ form.start_time.label() }}
+                    {{ form.start_time() }}
+                </div>
+                <div>
+                    {{ form.hours.label() }}
+                    {{ form.hours() }}
+                    <p class="message-time-visit-limit" style="margin-top:10px; margin-bottom: 0;"></p>
+                </div>
+                {{ form.submit(class='button mocassin oneline') }}
+            </div>
+        </form>
+    </div>
+</div>
+<script src="../static/js/modal.js" defer></script>
+<script src="../static/js/visits.js" defer></script>
+{% endblock %}

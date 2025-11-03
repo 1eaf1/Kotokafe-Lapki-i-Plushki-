@@ -1,0 +1,16 @@
+{% extends 'base.html'%}
+{% block content %}
+<div class="text-center start hidden">
+    <div class="cat-backlink">
+        <a href="{{url_for('cats')}}">&lt Назад</a>
+    </div>
+    <section class="cat-description">
+        {% if not cat.image_name or 'static\images\icons\koshka.jpg' in cat.image_name %}
+        {% else %}
+        <img class='cat-image' src="\{{cat.image_name}}">
+        {% endif %}
+        <h3 class="cat-description__title">{{cat.title}}</h3>
+        <p class="cat-description__body">{{cat.body}}</p>
+    </section>
+</div>
+{% endblock %}

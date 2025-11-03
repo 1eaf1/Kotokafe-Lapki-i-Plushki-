@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center start">
+    <div class="backlink-container">
+            <a href="{{url_for('profile')}}" class="backlink" title="Вернуться в профиль"><img src="../static/images/svg/arrow-left.svg"></a>
+    </div>
+    <section class="edit-section">
+        <h2 class="our-cats">Таблица пользователей</h2>
+        <p>Здесь собрана информация об аккаунтах пользователей</p>
+        <div class="filter-block">
+            <form>
+                <div>
+                    <div>
+                        <label for="category">Выберите столбец для фильтрации:</label>
+                        <select name="category">
+                            <option value="id">id</option>
+                            <option value="name">Имя</option>
+                            <option value="email">e-mail</option>
+                            <option value="status">Статус</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sorting">Выберите тип фильтрации:</label>
+                        <select class="users" name="sorting">
+                            <option value="ascending">Возрастанию</option>
+                            <option value="descending">Убыванию</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="button mocassin oneline">Сортировать</button>
+            </form>
+        </div>
+        <div class="edit-block">
+            <table class="edit-table">
+                <thead>
+                    <th>id</th>
+                    <th>Имя</th>
+                    <th>e-mail</th>
+                    <th>Статус</th>
+                    <th>Посещения</th>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td class="id-td", style="font-weight: 800;">{{user.id}}</td>
+                            <td><div class="title-body username"><p>{{user.username}}</p></div></td>
+                            <td><div class="title-body email"><p>{{user.email}}</p></div></td>
+                            <td><div class="title-body status"><p>{{user.status}}</p></div></td>
+                            <td><a href="{{url_for('visits', id = user.id)}}">Посещения</a></td>
+                            <td class="td-none">
+                                <div class="action-element">
+                                    <button class="edit-entry" title="Редактировать пользователя"></button>
+                                    <button class="delete-entry" title="Удалить пользователя"></button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan=5></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+    <div class="modal-filter edit" onclick="showEditWindow('none')"></div>
+    <div class="modal-block edit">
+        <div class="modal-form__wrapper">
+            <form action="/users" class="modal-form" enctype="multipart/form-data" method="POST">
+                {{ form.hidden_tag() }}
+                <p>Изменить данные пользователя</p>
+                <div class="modal-form__elements-block">
+                    <div>
+                        {{ form.status.label() }}
+                        {{ form.status(class='select') }}
+                    </div>
+                    <button class='button mocassin oneline changeEntry'>Изменить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="../static/js/users.js" defer></script>
+<script src="../static/js/modal.js" defer></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center start">
+    <div class="backlink-container">
+            <a href="{{url_for('users')}}" class="backlink" title="Вернуться в профиль"><img src="../static/images/svg/arrow-left.svg"></a>
+    </div>
+    <section class="edit-section">
+        <h2 class="our-cats">Посещения пользователя {{user.username}}</h2>
+        <p style="font-weight: 600; font-size: 1.2rem;">Почта пользователя: {{user.email}}</p>
+        <p>Здесь собраны записи на посещение пользователем котокафе.</p>
+        <div class="edit-block">
+            {% if visits %}
+                <table class="edit-table">
+                    <thead>
+                        <th>Дата</th>
+                        <th>Время</th>
+                        <th>Количество часов</th>
+                    </thead>
+                    <tbody>
+                        {% for visit in visits %}
+                            <tr>
+                                <td><div class="title-body"><p>{{visit.day}}</p></div></td>
+                                <td><div class="title-body"><p>{{visit.start_time}}</p></div></td>
+                                <td><div class="title-body"><p>{{visit.hours}}</p></div></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan=5></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            {% else %}
+                <div class="not-found-container">
+                    <p class="">Посещения отсутствуют.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

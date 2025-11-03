@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center">
+    <div class="login-wrapper">
+    {% for category, message in get_flashed_messages(True) %}
+    <div class="flash-message {{category}}">{{message}}</div>
+    {% endfor %}
+    {% for field, errors in form.errors.items() %}
+            <div class="flash-message error">{{errors[0]}}</div>
+    {% endfor %}
+    <form class="login-form" action="/login" method="POST">
+        {{form.hidden_tag()}}
+        <h2 class="login-form__label">Авторизация</h2>
+        <div class="login-form__row-wrapper">
+            {{ form.email.label() }}
+            {{ form.email() }}
+            {{ form.password.label() }}
+            {{ form.password() }}
+            <span>
+                {{ form.rememberMe() }}
+                {{ form.rememberMe.label() }}
+            </span>
+        </div>
+        {{ form.submit(class="button mocassin") }}
+        <!-- <button class="button mocassin">Войти</button> -->
+        <p class="login-form__notice">Нет аккаунта? Зарегистрируйтесь! - <a href="{{url_for('registration')}}">Регистрация</a></p>
+    </form>
+</div>
+</div>
+{% endblock %}

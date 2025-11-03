@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center start">
+    <div class="backlink-container">
+        <a href="{{url_for('profile')}}" class="backlink" title="Вернуться в профиль"><img src="../static/images/svg/arrow-left.svg"></a>
+    </div>
+    <section class="edit-section">
+        <h2 class="our-cats">Таблица котиков</h2>
+        <p>Здесь можно создавать, редактировать и удалять данные карточек котиков.</p>
+        <div class="filter-block">
+                <form>
+                    <div>
+                        <div>
+                            <label for="category">Выберите столбец для фильтрации:</label>
+                            <select name="category">
+                                <option value="id">id</option>
+                                <option value="name">Имя</option>
+                                <option value="body">Описание</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sorting">Выберите тип фильтрации:</label>
+                            <select class="edit-cats" name="sorting">
+                                <option value="ascending">Возрастанию</option>
+                                <option value="descending">Убыванию</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="button mocassin oneline">Сортировать</button>
+                </form>
+            </div>
+    <div class="edit-block">
+        <table class="edit-table">
+            <thead>
+                <th>id</th>
+                <th>Имя</th>
+                <th>Описание</th>
+                <th>Фото обложки</th>
+            </thead>
+            <tbody>
+                {% for cat in cats %}
+                <tr>
+                    <td class="id-td" style="font-weight: 800;">{{cat.id}}</td>
+                    <td><div class="title-body title-cat"><p>{{cat.title}}</p></div></td>
+                    <td><div class="title-body title-description"><p>{{cat.body}}</p></div></td>
+                    <td>
+                        {% if cat.image_name %}
+                            <img class="edit-image-cell" src="{{cat.image_name}}" width="128px", height="128px">
+                        {% else %}
+                            <img class="edit-image-cell" width="128px" height="128px" src="static/images/icons/koshka.jpg" onerror="this.src = '/static/images/icons/koshka.jpg'"> 
+                        {% endif %}
+                    </td>
+                    <td class="td-none">
+                        <div class="action-element">
+                                <button class="edit-entry" title="Редактировать запись"></button>
+                            <!-- <form action="{{url_for('delete_cat', cat_id=cat.id)}}"> -->
+                                <button  class="delete-entry" title="Удалить запись"></button>
+                            <!-- </form> -->
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan=4><button class="button mocassin oneline add-entry" onclick="show('flex')">Добавить запись</button></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="modal-filter create" onclick="show('none')"></div>
+    <div class="modal-block create">
+        <div class="modal-form__wrapper">
+            <form action="/edit_cats" class="modal-form edit" enctype="multipart/form-data" method="POST">
+                {{ form.hidden_tag() }}
+                <p>Добавить зверюшку</p>
+                <div class="modal-form__elements-block">
+                    <div>
+                        {{ form.title.label() }}
+                        {{ form.title() }}
+                    </div>
+                    <div style="width: 80%;">
+                        {{ form.body.label() }}
+                        {{ form.body(class='modal-textarea') }}
+                    </div>
+                    <div>
+                        {{ form.file() }}
+                    </div>
+                    {{ form.submit(class='button mocassin oneline') }}
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-filter edit" onclick="closeEntryWindow('none')"></div>
+    <div class="modal-block edit">
+        <div class="modal-form__wrapper">
+            <form action="/edit_cats" class="modal-form" enctype="multipart/form-data" method="POST">
+                {{ form.hidden_tag() }}
+                <p>Изменить зверюшку</p>
+                <div class="modal-form__elements-block">
+                    <div>
+                        {{ form.title.label() }}
+                        {{ form.title(class='modal-title edit') }}
+                    </div>
+                    <div style="width: 80%;">
+                        {{ form.body.label() }}
+                        {{ form.body(class='modal-textarea edit') }}
+                    </div>
+                    <div>
+                        <input type="file" class="modal-file" id="fileInput">
+                        <button class="upload">Загрузить</button>
+                    </div>
+                    <button class='button mocassin oneline changeEntry'>Изменить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </section>
+</div>
+<script src="../static/js/modal.js" defer></script>
+<script src="../static/js/cats.js" defer></script>
+{% endblock %}

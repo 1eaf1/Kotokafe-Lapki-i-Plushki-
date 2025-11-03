@@ -1,0 +1,45 @@
+{% extends 'base.html'%}
+{% block content %}
+<div class="text-center start">
+    <h2 class="our-cats">Наши коты и кошки!</h2>
+    <p>Здесь вы можете подробнее ознакомиться с каждым зверьком.</p>
+    <form>
+        <input class="search" type="search" placeholder="Найти зверька..." name="search">
+        <button class="search-button" type="submit">
+            <img src="/static/images/svg/search-svgrepo-com.svg" class="search-icon"> 
+        </button>
+    </form>
+    {% if cats|length == 0 %}
+        <div class="not-found-container">
+            <p style>Ничего не найдено!</p>
+        </div>
+    {% endif %}
+    <div class="cats-section__wrapper">
+        <section class="cats-section">
+        {% for cat in cats %}
+                <a href="{{url_for('cat', cat_id=cat.id)}}">
+                    <article class="cats-section__block">
+                        <div class="cats-section__image-wrapper">
+                            <img class="image-card" src="{{cat.image_name}}" onerror="this.src='static\\images\\icons\\koshka.jpg'">
+                        </div>
+                        <h3>{{cat.title}}</h3>
+                        <p>{{cat.body[0:250]}}</p>
+                    </article>
+                </a>
+        {% endfor %}
+    </section>
+    </div>
+    <div style="height: 90px;">
+        {% if prev_page %}
+            <a href="{{ prev_page }}" title="Предыдущая страница" class="change-page">&lsaquo;</a>
+        {% else %}
+            <span title="Предыдущая страница" class="change-page no-active">&lsaquo;</span>
+        {% endif %}
+        {% if next_page %}
+            <a href="{{ next_page }}" title="Следующая страница" class="change-page">&rsaquo;</a>
+        {% else %}
+            <span title="Следующая страница" class="change-page no-active">&rsaquo;</span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

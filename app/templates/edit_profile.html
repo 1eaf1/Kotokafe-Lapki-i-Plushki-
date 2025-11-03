@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center start">
+    <div class="backlink-container">
+            <a href="{{url_for('profile')}}" class="backlink" title="Вернуться в профиль"><img src="../static/images/svg/arrow-left.svg"></a>
+    </div>
+    <section class="edit-profile-section">
+        <h2 class="our-cats">Редактирование профиля</h2>
+        <form class="edit-profile-section__wrapper" action="{{url_for('edit_profile')}}" method="post">
+            {{ form.hidden_tag() }}
+            <div class="edit-profile-section__block">
+                <div class="avatar-image"></div>
+                <div class="edit-profile-section__inputs">
+                    <div class="edit-profile-section__input">
+                        {{form.username.label()}}
+                        {{form.username(value=user.username)}}
+                    </div>
+                    <div class="edit-profile-section__input">
+                        {{form.email.label()}}
+                        {{form.email(value=user.email)}}
+                    </div>
+                    <details>
+                        <summary>Изменить пароль</summary>
+                        <div class="edit-profile-section__input">
+                            {{form.password.label()}}
+                            {{form.password(id='password')}}
+                        </div>
+                        <div class="edit-profile-section__input">
+                            {{form.passwordRepeat.label()}}
+                            {{form.passwordRepeat(id='repeatPassword')}}
+                        </div>
+                    </details>
+                   
+                </div>
+                {{form.submit(class='button mocassin')}}
+            </div>
+        </form>
+    </section>
+<script src="../static/js/edit-profile.js"></script>
+{% endblock %}
