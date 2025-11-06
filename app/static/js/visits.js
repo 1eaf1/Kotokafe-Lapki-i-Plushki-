@@ -5,6 +5,7 @@ async function deleteVisit(id) {
     return response
 }
 
+
 const visitButtons = document.querySelectorAll(".delete-entry")
 let visitButtonsCount = visitButtons.length
 for (let i=0; i < visitButtons.length; i++) {

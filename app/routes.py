@@ -24,28 +24,30 @@ def index():
 def users():
     if request.method == 'POST':
         return redirect(url_for('users'))
-    form = UserForm()
-    column = request.args.get('category')
-    filter_by = request.args.get('sorting')
-    if column == 'id' and filter_by == 'ascending':
-        users = db.session.scalars(sa.select(User)).all()
-    elif column == 'id' and filter_by == 'descending':
-        users = db.session.scalars(sa.select(User).order_by(sa.desc(User.id)))
-    elif column == 'name' and filter_by == 'ascending':
-        users = db.session.scalars(sa.select(User).order_by(User.username))
-    elif column == 'name' and filter_by == 'descending':
-        users = db.session.scalars(sa.select(User).order_by(sa.desc(User.username)))
-    elif column == 'email' and filter_by == 'ascending':
-        users = db.session.scalars(sa.select(User).order_by(User.email))
-    elif column == 'email' and filter_by == 'descending':
-        users = db.session.scalars(sa.select(User).order_by(sa.desc(User.email)))
-    elif column == 'status' and filter_by == 'ascending':
-        users = db.session.scalars(sa.select(User).order_by(User.status))
-    elif column == 'status' and filter_by == 'descending':
-        users = db.session.scalars(sa.select(User).order_by(sa.desc(User.status)))
-    else:
-        users = db.session.scalars(sa.select(User)).all()
-    return render_template('users.html', title='Пользователи', users = users, form = form)
+    if current_user.is_authenticated and current_user.status == "admin":
+        form = UserForm()
+        column = request.args.get('category')
+        filter_by = request.args.get('sorting')
+        if column == 'id' and filter_by == 'ascending':
+            users = db.session.scalars(sa.select(User)).all()
+        elif column == 'id' and filter_by == 'descending':
+            users = db.session.scalars(sa.select(User).order_by(sa.desc(User.id)))
+        elif column == 'name' and filter_by == 'ascending':
+            users = db.session.scalars(sa.select(User).order_by(User.username))
+        elif column == 'name' and filter_by == 'descending':
+            users = db.session.scalars(sa.select(User).order_by(sa.desc(User.username)))
+        elif column == 'email' and filter_by == 'ascending':
+            users = db.session.scalars(sa.select(User).order_by(User.email))
+        elif column == 'email' and filter_by == 'descending':
+            users = db.session.scalars(sa.select(User).order_by(sa.desc(User.email)))
+        elif column == 'status' and filter_by == 'ascending':
+            users = db.session.scalars(sa.select(User).order_by(User.status))
+        elif column == 'status' and filter_by == 'descending':
+            users = db.session.scalars(sa.select(User).order_by(sa.desc(User.status)))
+        else:
+            users = db.session.scalars(sa.select(User)).all()
+        return render_template('users.html', title='Пользователи', users = users, form = form)
+    return abort(404)
 
 @app.route('/users/<user_id>', methods=['DELETE'])
 def delete_user(user_id):
@@ -54,13 +56,16 @@ def delete_user(user_id):
             user = db.session.scalar(sa.select(User).where(User.id == user_id))
             if user is not None:
                 if user.status == 'user':
+                    db.session.query(Visit).filter(Visit.user_id == user.id).delete()
                     db.session.delete(user)
                     db.session.commit()
                     return jsonify({"result": True})
     return jsonify({"result": False})
 
-@app.route('/users/<user_id>', methods=['PUT', 'POST'])
+@app.route('/users/<user_id>', methods=["GET", 'PUT', 'POST'])
 def edit_user(user_id):
+    if request.method == "GET":
+        return abort(404)
     if request.method == "PUT":
         if current_user.is_authenticated and current_user.status == 'admin':
             user = db.session.scalar(sa.select(User).where(User.id == user_id))
@@ -144,16 +149,25 @@ def profile():
 
 @app.route('/visits/<int:id>', methods=['GET'])
 def visits(id):
-    visits_of_user = db.session.scalars(sa.select(Visit).where(Visit.user_id == id)).all()
-    user = db.session.scalar(sa.select(User).where(User.id == id))
-    return render_template('visits.html', user=user, visits = visits_of_user)
+    if current_user.is_authenticated and current_user.status == "admin":
+        visits_of_user = db.session.scalars(sa.select(Visit).where(Visit.user_id == id)).all()
+        user = db.session.scalar(sa.select(User).where(User.id == id))
+        if user is None:
+            return abort(404)
+        return render_template('visits.html', user=user, visits = visits_of_user)
+    else:
+        return abort(404)
 
-@app.route('/visit/<int:id>', methods=['DELETE'])
+@app.route('/visit/<int:id>', methods=['GET','DELETE'])
 def visit_delete(id):
-    visit = db.session.get(Visit, int(id))
-    db.session.delete(visit)
-    db.session.commit()
-    return jsonify({'result':True})
+    if current_user.is_authenticated and current_user.status == "admin":
+        if request.method == 'GET':
+            return abort(404)
+        visit = db.session.get(Visit, int(id))
+        db.session.delete(visit)
+        db.session.commit()
+        return jsonify({'result':True})
+    return abort(404)
 
 
 @app.route('/edit_profile', methods=['GET', 'POST'])

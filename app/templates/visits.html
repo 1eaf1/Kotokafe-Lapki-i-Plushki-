@@ -7,7 +7,7 @@
     <section class="edit-section">
         <h2 class="our-cats">Посещения пользователя {{user.username}}</h2>
         <p style="font-weight: 600; font-size: 1.2rem;">Почта пользователя: {{user.email}}</p>
-        <p>Здесь собраны записи на посещение пользователем котокафе.</p>
+        <p style="font-size: 1.125rem;">Здесь собраны записи на посещение пользователем котокафе.</p>
         <div class="edit-block">
             {% if visits %}
                 <table class="edit-table">
@@ -22,12 +22,17 @@
                                 <td><div class="title-body"><p>{{visit.day}}</p></div></td>
                                 <td><div class="title-body"><p>{{visit.start_time}}</p></div></td>
                                 <td><div class="title-body"><p>{{visit.hours}}</p></div></td>
+                                <td class="td-none">
+                                    <div class="action-element">
+                                        <button  class="delete-entry" title="Удалить запись" data-visit-id="{{visit.id}}"></button>
+                                    </div>
+                                </td>
                             </tr>
                         {% endfor %}
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan=5></td>
+                            <td colspan=3></td>
                         </tr>
                     </tfoot>
                 </table>
@@ -39,4 +44,5 @@
         </div>
     </section>
 </div>
+<script src="../static/js/visits.js"></script>
 {% endblock %}

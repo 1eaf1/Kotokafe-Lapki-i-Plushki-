@@ -57,6 +57,7 @@ body {
     letter-spacing: 2px;
     margin-block: 0;
     margin-left: 20px;
+    text-shadow: rgb(224, 224, 224) 0px 0px 5px;
 }
 
 .button {
@@ -126,12 +127,15 @@ body {
 .welcome-banner__title {
     font-family: MotivationOfHearts;
     font-size: 3.75rem;
+    margin-bottom: 1rem;
+    /* font-size: 2rem; */
     letter-spacing: 2px;
 }
 
 .welcome-banner__title--span {
     font-family: "MotivationOfHearts";
     font-size: 3.75rem;
+    /* font-size: 2rem; */
     letter-spacing: 2px;
     font-weight: bold;
     color: #9f5848;
@@ -246,6 +250,7 @@ body {
         background-color: white;
         padding: 1.25em;
         margin-block: 10px;
+        font-size: 1.125rem;
         border-radius: 1.5625em;
         list-style: none;
     }
@@ -304,6 +309,7 @@ body {
 
 .contacts-wrapper {
     display: flex;
+    font-size: 1rem;
     flex-direction: column;
     text-align: left;
     justify-content: center;
@@ -495,6 +501,7 @@ body {
         list-style: none;
         padding: 0px;
         display: flex;
+        align-items: center;
         flex-direction: column;
         flex-wrap: wrap;
         gap: 40px;
