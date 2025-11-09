@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/static/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/static/css/normalize.css"/>
     <link rel="stylesheet" href="/static/css/home.css"/>
+    <script src="../static/js/burger.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -24,9 +25,17 @@
             <h1 class="header__name">Лапки & Плюшки</h1>
         </div>
         <nav class="navigation">
-            <ul class="header__menu-list">
+            <button class="burger-btn" id="burger-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="header__menu-list" id="header-menu-list">
                 <li class="header__menu-item"><a href="/"><button class="button header-button">Главная</button></a></li>
                 <li class="header__menu-item"><a href="#rules"><button class="button header-button">Правила</button></a></li>
+                <li class="header__menu-item"><a href="#visiting"><button class="button header-button">Посещение</button></a></li>
+                <li class="header__menu-item"><a href="#contacts"><button class="button header-button">Контакты</button></a></li>
+                <hr>
                 <li class="header__menu-item"><a href="{{url_for('cats', navigation=True)}}"><button class="button header-button">Котики</button></a></li>
                 <li class="header__menu-item"><a href="{{url_for('login', navigation=True)}}"><button class="button header-button">Войти</button></a></li>
             </ul>
@@ -58,6 +67,7 @@
                     </li>
                 </ul>
             </div>
+            <div><p style="font-size: 1.5rem; text-align: left; font-weight: 600;">Для дальнейшей работы с сайтом ознакомьтесь с информацией ниже.</p></div>
         </div>
         <div>
             <div class="welcome-banner__img-div">
@@ -69,7 +79,7 @@
     <section class="section benefits" id="rules">
         <div class="section-inner reverse container">
             <div class="section-inner-text-wrapper">
-                <h3>Чтобы визит был безопасным и приятным для всех — и двуногих, и четвероногих гостей — просим соблюдать несколько простых правил:</h3>
+                <h3>Просим соблюдать следующие простые правила при посещении нашего котокафе:</h3>
                 <ul>
                     <li>
                         <p><b>Тихий зоопарк:</b> Не кричите и не бегайте, чтобы не пугать котиков. Они ценят спокойную атмосферу.</p>
@@ -93,7 +103,7 @@
                 </ul>
             </div>
             <div class="section-inner-image-wrapper">
-                <img class ="image doudou" src="static/images/jpg/e6e41748-03be-4085-af34-cc9cb5011193.jpg"/>
+                <img class ="image doudou" src="../static/uploads/cat.jpg"/>
             </div>
         </div>
     </section>
@@ -118,7 +128,7 @@
                 <a href="{{url_for('login')}}" style="text-decoration: none; width: 100%;;"><button class="button mocassin">Запланировать</button></a>
             </div>
             <div class="section-inner-image-wrapper">
-                <img class="image circle lightning border-image tole-tole" src="static/images/jpg/3e06cecb6b9b40a9b0557491a61582ac.jpg" />
+                <img class="image circle lightning border-image tole-tole" src="../static/uploads/Nie_patrz_tak_na_mnie_To_nie_ja_zrzuciem_te....jpg" />
             </div>
         </div>
     </section>
@@ -126,6 +136,8 @@
         <div class="section-inner container">
             <div class="contacts-wrapper">
                 <h3 class="contacts-wrapper__title">Контакты</h3>
+                <p>Адрес котокафе: <span>г. Екатеринбург,
+ул. 8 марта, д. 17</span></p>
                 <p>Написать нам на почту: <span><a href="mailto:z.falaleev@mail.ru">z.falaleev@mail.ru</a></span></p>
                 <p>Мы в ВК: <span><a href="https://vk.com/l_eaf_l" target="_blank"><span class="social-network vk"></span></a></span></p>
                 <p>Мы в Telegram: <span><a href="https://t.me/doudou_cat" target="_blank"><span class="social-network telegram"></span></a></span></p>

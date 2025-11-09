@@ -20,10 +20,10 @@
             <tbody>
                 {% for visit in visits %}
                 <tr>
-                    <td>{{visit.day.strftime('%d.%m.%Y')}}</td>
-                    <td>{{visit.start_time.strftime('%H:%M')}}</td>
-                    <td>{{visit.hours}}</td>
-                    <td>{{visit.costs}}</td>
+                    <td><p>{{visit.day.strftime('%d.%m.%Y')}}</p></td>
+                    <td><p>{{visit.start_time.strftime('%H:%M')}}</p></td>
+                    <td><p>{{visit.hours}}</p></td>
+                    <td><p>{{visit.costs}}</p></td>
                     <td class="td-none"><button class="delete-entry" title="Удалить запись" data-visit-id="{{visit.id}}"></button></td>
                 </tr>
                 {% endfor %}

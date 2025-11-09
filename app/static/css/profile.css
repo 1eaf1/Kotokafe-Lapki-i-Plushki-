@@ -24,7 +24,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 90%;
+    width: 100%;
     padding: 1.25rem;
     background-color: moccasin;
     border-radius: 2.1875em;
@@ -45,7 +45,7 @@
 }
 
 .planning-visits {
-    font-size: 20px;
+    font-size: 2rem;
     /* color:#9f5848; */
 }
 
@@ -81,7 +81,7 @@ tr:last-child td:first-child {
 
 
 .content-center {
-    padding-block: 15px;
+    padding-block: 2rem;
     display: flex;
     width: auto;
     flex-direction: row;
@@ -117,6 +117,7 @@ tr:last-child td:first-child {
     border-radius: 35px;
     padding: 1.875em;
     margin-inline: 10px;
+    width: 100%;
     /* gap: 10px; */
     display: flex;
     max-width: 1296px;
@@ -147,11 +148,15 @@ tr:last-child td:first-child {
 .button.button--green {
     background-color: green;
     color: moccasin;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.5rem;
 }
 
 .button.button--red {
     background-color: rgb(185, 0, 0);
     color: moccasin;
+    font-size: 1.5rem;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* .text-center {
@@ -179,7 +184,7 @@ tr:last-child td:first-child {
 
 @media(max-width: 793px) {
     .content-center {
-        padding-block: 0.9375em;
+        padding-block: 0.1em;
         display: flex;
         width: auto;
         overflow: hidden;
@@ -193,8 +198,8 @@ tr:last-child td:first-child {
 
     .content-center__block {
         background-color: moccasin;
-        border-radius: 2.1875em;
-        padding: 1.875em;
+        border-radius: 0.875em;
+        padding: 0.875em;
         margin-inline: 0.625em;
         /* gap: 10px; */
         width: 100%;
@@ -220,7 +225,9 @@ tr:last-child td:first-child {
     }
 
     .visits-section {
-        width: 90%;
+        width: 100%;
+        font-size: 60px;
+        /* transform: scale(1.5); */
     }
 
     .settings-section {

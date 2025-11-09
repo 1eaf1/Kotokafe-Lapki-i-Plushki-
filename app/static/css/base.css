@@ -6,6 +6,46 @@
     display: none;
 }
 
+.header__menu-list {
+    /* height: 0px; */
+    position: static;
+    background-color: transparent;
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    padding: 20px;
+    width: 50%;
+    transform: translate(0);
+    margin: 0px 30px 0px 0px;
+    justify-content: center;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 1200px) {
+    .header__menu-list {
+        position: static;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        width: 100%;
+        margin: 0;
+    }
+    .navigation {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
 .logo.none {
     margin: 0;
 }
@@ -57,8 +97,8 @@
 
 .button.oneline {
     background-color: transparent;
-    font-family: "MotivationOfHearts";
-    font-size: 2.5rem;
+    /* font-family: "MotivationOfHearts"; */
+    font-size: 1.5rem;
     border-radius: 0.9375rem;
     border: none;
     height: fit-content;
@@ -88,6 +128,8 @@
     flex-direction: column;
     align-items: center;
 }
+
+
 
 .td-none {
     /* display: block;
@@ -143,6 +185,7 @@ table.edit-table {
     max-width: 2160px;
     margin: auto;
     margin-block: 20px;
+    /* transform: scale(1.5); */
 }
 
 .table_wrapper {
@@ -167,6 +210,11 @@ table.edit-table {
 .edit-table th:last-child {
     border-right-width: 5px;
 }
+
+.edit-table th {
+    font-size: 30px;
+}
+
 
 .edit-table td:not(.td-none) {
     background-color: white;
@@ -225,6 +273,10 @@ table.edit-table {
 
 .edit-table a {
     color:#9f5848;
+}
+
+.edit-table tr td {
+    font-size: 50px;
 }
 
 .modal-block {
@@ -546,7 +598,7 @@ table.edit-table {
     position: relative;
     appearance: none;
     margin-top: 5px;
-    font-size: 1rem;
+    font-size: 1.5rem;
     width: 100%;
     padding: 0.25em 2.5em 0.25em 0.5em;
     background: url('../images/svg/arrow-square-down.svg') no-repeat;
@@ -560,7 +612,7 @@ select {
     appearance: none;
     background-color: white;
     /* margin-top: 5px; */
-    font-size: 1rem;
+    font-size: 1.5rem;
     padding: 0.25em 2.5em 0.25em 0.5em;
     background-image: url('../images/svg/arrow-square-down.svg');
     background-repeat: no-repeat;
@@ -662,6 +714,7 @@ input[type="password"] {
     border: 5px solid moccasin;
     padding: 20px;
     border-radius: 10em;
+    font-size: 1.5rem;
 }
 
 .filter-block form {
@@ -712,4 +765,12 @@ input[type="password"] {
     pointer-events: none;
     cursor: default;
     color:#8e8e8e;
+}
+
+.edit-table tbody td p {
+    font-size: 2rem;
+}
+
+.edit-table tbody td a {
+    font-size: 2rem;
 }
