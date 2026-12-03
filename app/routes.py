@@ -69,7 +69,8 @@ def edit_user(user_id):
     if request.method == "PUT":
         if current_user.is_authenticated and current_user.status == 'admin':
             user = db.session.scalar(sa.select(User).where(User.id == user_id))
-            if user is not None and user.id != 1:
+            if user is not None and user.id != current_user.id and user.id != 1:
+                print(current_user.id, user.id)
                 json = request.get_json()
                 print(json)
                 user.status = json['status']

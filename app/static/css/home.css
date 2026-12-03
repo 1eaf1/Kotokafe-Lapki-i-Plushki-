@@ -627,7 +627,7 @@ body {
     }
 
     .header__name {
-        font-size: 3em;
+        font-size: 2em;
     }
 
     .footer p {
@@ -642,7 +642,7 @@ body {
     }
 
     .header__name {
-        font-size: 12vw;
+        font-size: 2em;
     }
 
     .logo--header {
